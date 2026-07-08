@@ -1,6 +1,6 @@
 # Multi-Signal Fraud Detection - Asynchronous Narrative Brief
 
-## 🏆 Project Executive Summary
+## Project Executive Summary
 
 Fraud prevention is the mission: this project turns multi-signal banking data into an operational detection pipeline where the final champion model is built to identify fraudulent transactions before they impact customers.
 
@@ -16,7 +16,7 @@ The final production champion is a Random Forest ensemble that delivers a robust
 
 This README tells the story from exploratory audit to feature engineering, from data leakage diagnosis to the operational leaderboard that selects our model for deployment.
 
-## 🔍 1. Exploratory Data Analysis & Feature Auditing (The Starting Point)
+## 1. Exploratory Data Analysis & Feature Auditing (The Starting Point)
 
 We began by auditing feature distributions and creating a defensible outlier strategy for the financial transaction dataset. The first wave of analysis focused on separating normal behavioral variance from the extreme patterns that characterize fraud.
 
@@ -29,7 +29,7 @@ This dual-path audit isolated anomalous financial transactions and created a fou
 
 ![Outlier analysis placeholder](results/outlier_analysis_[feature_name].png)
 
-## 🧠 2. Stateful Target Encoding with Regularized Smoothing
+## 2. Stateful Target Encoding with Regularized Smoothing
 
 After EDA, our feature engineering phase shifted from raw categorical counts to continuous risk variables. Chi-square tests showed that categorical vectors such as `payment_channel` and `authentication_type` lacked independent linear significance in isolation, which meant they needed a more nuanced representation.
 
@@ -45,7 +45,6 @@ $$\lambda = \frac{n}{n + m}$$
 
 This formulation ensures that categories with low sample counts shrink toward the global mean, while well-supported categories retain stronger signal.
 
-<details><summary>👉 Click to expand Python implementation details</summary>
 
 ```python
 from sklearn.preprocessing import StandardScaler
@@ -63,7 +62,7 @@ X_test_scaled = scaler.transform(X_test)
 
 </details>
 
-## 🕵️‍♂️ 4. Feature Integrity & Data Leakage Diagnosis (The Turning Point)
+## 4. Feature Integrity & Data Leakage Diagnosis (The Turning Point)
 
 The turning point in the project came when `anomaly_score` moved from candidate feature to suspect. During the data auditing phase we discovered that its impact was far too dramatic for a feature that appeared to be downstream-derived.
 
@@ -85,7 +84,7 @@ Because `anomaly_score` corrupted model generalization, we dropped it to save ou
 
 ![Leakage diagnostics](results/leakage_diagnosis_blueprint_target_checking_anomaly_score.png)
 
-## 📊 5. Cross-Model Performance Suite & Operational Leaderboard
+## 5. Cross-Model Performance Suite & Operational Leaderboard
 
 The final evaluation showdown compared Logistic Regression, Random Forest, and Gradient Boosting under consistent preprocessing and held-out validation.
 
@@ -105,7 +104,7 @@ The final leaderboard confirms that the champion model is not simply the highest
 
 ---
 
-## 📌 What This Repository Contains
+## What This Repository Contains
 
 - `data/raw/banking_transactions.csv` — original transaction audit trail
 - `data/processed/` — transformed inputs used for training and evaluation
@@ -113,6 +112,6 @@ The final leaderboard confirms that the champion model is not simply the highest
 - `notebooks/` — narrative notebooks documenting exploration and modeling decisions
 - `results/` — visual diagnostics, feature importance plots, leakage analysis, and performance charts
 
-## 🔧 Recommended Next Step
+## Recommended Next Step
 
 Run the end-to-end pipeline from `scripts/train_and_evaluate.py` and validate the champion Random Forest model on a fresh holdout set before moving toward deployment.
